@@ -125,6 +125,36 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(36,66,79,.25)}
 #flash.dim{background:radial-gradient(ellipse at center,transparent 35%,rgba(110,0,0,.55));animation:flashF 1.1s ease-out both}
 @keyframes flashF{0%{opacity:1}100%{opacity:0}}
 @media (max-width:700px){#celeb{zoom:.55}}
+/* なまた「5番のご機嫌伺い」と、外したときの「こいつへし折るわ」 */
+#gokigen.show{animation:dorakon 2.8s ease-out both}
+#gokigen .nsay{color:#34404b;font-size:46px}
+#heshioru.show{animation:nasake 2.4s ease-out both}
+#heshioru .nsay{color:#c0392b;font-size:52px}
+#heshioru .nname{background:#c0392b}
+#heshioru .nm{top:57px;height:8px;border-radius:14px 14px 2px 2px}
+#heshioru .nb{position:absolute;left:13px;top:31px;width:50px;height:9px;
+  background:linear-gradient(25deg,transparent 38%,#1a1512 40%,#1a1512 62%,transparent 64%) 0 0/22px 9px no-repeat,
+    linear-gradient(-25deg,transparent 38%,#1a1512 40%,#1a1512 62%,transparent 64%) 28px 0/22px 9px no-repeat}
+/* おなら */
+#onara{position:absolute;left:50%;bottom:24%;transform:translateX(-50%);pointer-events:none;opacity:0;z-index:5;text-align:center;white-space:nowrap}
+#onara.show{animation:onara 2.6s ease-out both}
+@keyframes onara{
+  0%{opacity:0;transform:translateX(-50%) scale(.3)}
+  8%{opacity:1;transform:translateX(-50%) scale(1.25)}
+  14%{transform:translateX(-50%) scale(1)}
+  20%{transform:translateX(-52%) scale(1.05)}26%{transform:translateX(-48%) scale(1)}
+  80%{opacity:1;transform:translateX(-50%) translateY(-30px) scale(1)}
+  100%{opacity:0;transform:translateX(-50%) translateY(-60px) scale(1.1)}}
+#onara .puff{font-size:90px;line-height:1}
+#onara .ptxt{font-size:54px;font-weight:900;color:#8a6a2a;text-shadow:0 4px 0 #fff,0 0 14px rgba(0,0,0,.25);letter-spacing:3px}
+#onara .boo{font-size:30px;font-weight:900;color:#fff;background:#6b3a8a;border-radius:16px;padding:4px 16px;display:inline-block;margin-top:6px;opacity:0;animation:booIn .3s ease-out .55s both}
+@keyframes booIn{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:none}}
+#kussa{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+#kussa .kb{position:absolute;font-size:30px;font-weight:900;color:#7a5a1a;background:#fff;border:4px solid #24424f;border-radius:18px;
+  padding:2px 14px;white-space:nowrap;box-shadow:0 4px 0 rgba(36,66,79,.3);animation:kpop 1.9s ease-out both}
+@keyframes kpop{0%{opacity:0;transform:scale(.3) rotate(var(--r))}10%{opacity:1;transform:scale(1.15) rotate(var(--r))}
+  16%,80%{opacity:1;transform:scale(1) rotate(var(--r))}100%{opacity:0;transform:translateY(-24px) scale(1) rotate(var(--r))}}
+@media (max-width:700px){#onara{zoom:.6}#kussa .kb{font-size:18px}}
 /* ナイスショットのとき、せいたが「ナイショ!」(生田のときもある)と言うふきだし */
 /* ボールの行方をじゃましないよう、画面の左下(操作パネルの上)に小さめに出す */
 #naisho{left:14px;top:auto;bottom:150px;transform:none;transform-origin:left center;gap:14px}
@@ -145,8 +175,9 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(36,66,79,.25)}
 #naisho.ikuta .nname{background:#1f7a3e}
 /* 9ホール終了:結果画面のうしろで、なまたが「ジョイフルいこや」 */
 #panel{position:relative;z-index:2}
-#joyful{position:absolute;right:3%;bottom:4%;z-index:1;display:none;flex-direction:column;align-items:center;pointer-events:none}
-#joyful.on{display:flex;animation:joyIn .7s cubic-bezier(.3,1.6,.5,1) both}
+#joyful{position:absolute;left:100%;top:50%;z-index:3;display:none;flex-direction:column;align-items:center;pointer-events:none}
+#joyful.on{display:flex;animation:joyRun var(--jt,5.5s) linear both} /* スコアの手前を、右から左へ横切る */
+@keyframes joyRun{0%{transform:translate(0,-50%)}100%{transform:translate(calc(-100vw - 100%),-50%)}}
 @keyframes joyIn{0%{opacity:0;transform:translateY(80px)}100%{opacity:1;transform:none}}
 #joyful .jsay{position:relative;background:#fff;color:#f07f1c;font-size:34px;font-weight:900;white-space:nowrap;padding:6px 20px 9px;
   border-radius:22px;border:5px solid #24424f;box-shadow:0 5px 0 rgba(36,66,79,.3);margin-bottom:16px;transform:rotate(-4deg);
@@ -163,7 +194,7 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(36,66,79,.25)}
 #joyful .jm{position:absolute;left:36px;top:78px;width:38px;height:18px;background:#7a3b2e;border-radius:3px 3px 20px 20px}
 #joyful .jshirt{width:150px;height:56px;margin-top:-14px;background:#f07f1c;border:5px solid #24424f;border-radius:60px 60px 0 0;border-bottom:0}
 #joyful .jname{margin-top:-30px;z-index:1;font-size:13px;font-weight:900;color:#fff;background:#24424f;border-radius:8px;padding:1px 10px}
-@media (max-width:700px){#joyful{transform:scale(.75);transform-origin:right bottom}}
+@media (max-width:700px){#joyful{zoom:.75}}
 #naisho .nwho{position:relative}
 #naisho .nface,.fx-naisho .nface{background:#e2b891}
 #naisho .nface::before,.fx-naisho .nface::before{left:-6px;right:-6px;top:-8px;height:46px;background:#16130f;
@@ -212,6 +243,7 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(36,66,79,.25)}
 #clrBtn{font-size:12px;padding:8px 12px;margin-top:8px;background:#eee;color:#777}
 #lineBtn{display:none;align-self:flex-start;font-size:17px;padding:11px 18px;background:#ff4fa3;color:#fff;box-shadow:0 4px 0 #b42a6c}
 #baikaBtn{display:none;align-self:flex-start;font-size:17px;padding:11px 18px;background:#f07f1c;color:#fff;box-shadow:0 4px 0 #a8520a}
+#gokiBtn{display:none;align-self:flex-start;font-size:17px;padding:11px 18px;background:#4f6272;color:#fff;box-shadow:0 4px 0 #2c3843}
 #pickBtn,#vsBtn{font-size:15px;padding:12px 16px;margin-top:8px}
 #viewBtn{align-self:flex-start;background:#e6f3ff}
 .vrow{display:flex;align-items:center;gap:6px;justify-content:center;margin:8px 0;flex-wrap:wrap}.vrow b{min-width:30px;color:#e8553a;font-size:16px}
@@ -239,7 +271,7 @@ kbd{background:#eef3f5;border:1px solid #c7d3d9;border-radius:5px;padding:0 5px;
   #info>div:nth-child(8){display:none}
   #lie2,#plan{font-size:11px}
   #topBtns{display:none}#menuBtn{display:block;padding:8px 14px}
-  #baikaBtn,#lineBtn{font-size:15px;padding:9px 14px}
+  #baikaBtn,#gokiBtn,#lineBtn{font-size:15px;padding:9px 14px}
   #windBox{width:auto;display:flex;align-items:center;gap:5px;padding:4px 9px}
   #windArrow{font-size:20px;line-height:22px;height:22px}#windSp{font-size:15px}#windBox .sm{display:none}
   #mini{zoom:.7}
@@ -281,7 +313,7 @@ kbd{background:#eef3f5;border:1px solid #c7d3d9;border-radius:5px;padding:0 5px;
   <div id="topBtns"><button id="cardBtn">スコア</button><button id="helpBtn">あそび方</button><button id="charBtn">キャラ選択</button><button id="holeBtn">ホール選択</button><button id="statBtn">きろく</button><button id="vsTop">対戦</button><button id="miniTop">ミニゲーム</button></div>
   <button id="menuBtn">メニュー</button>
   <button id="viewBtn">コースを見る</button>
-  <button id="baikaBtn">倍化の術</button><button id="lineBtn">ライン読み</button></div>
+  <button id="baikaBtn">倍化の術</button><button id="gokiBtn">5番のご機嫌伺い</button><button id="lineBtn">ライン読み</button></div>
   <div id="right">
     <div id="windBox" class="card"><div id="windArrow">↑</div><div><span id="windSp">0</span> m</div><div class="sm">風</div></div>
     <canvas id="mini"></canvas>
@@ -291,6 +323,10 @@ kbd{background:#eef3f5;border:1px solid #c7d3d9;border-radius:5px;padding:0 5px;
   <div id="baika" class="say"><div class="nwho"><div class="nface"><i class="ng"></i><i class="nm"></i></div><div class="nname">なまた</div></div><div class="nsay">倍化の術!!</div></div>
   <div id="naisho" class="say"><div class="nwho"><div class="nface"><i class="ng"></i><i class="nm"></i></div><div class="nname">せいた</div></div><div class="nsay">ナイショ!</div></div>
   <div id="nasake" class="say"><div class="nwho"><div class="nface"><i class="ng"></i><i class="nm"></i></div><div class="nname">なるせ</div></div><div class="nsay">なっさけない</div></div>
+  <div id="gokigen" class="say fx-baika"><div class="nwho"><div class="nface"><i class="ng"></i><i class="nm"></i></div><div class="nname">なまた</div></div><div class="nsay">5番のご機嫌伺い</div></div>
+  <div id="heshioru" class="say fx-baika"><div class="nwho"><div class="nface"><i class="nb"></i><i class="ng"></i><i class="nm"></i></div><div class="nname">なまた</div></div><div class="nsay">こいつへし折るわ💢</div></div>
+  <div id="onara"><div class="puff">💨</div><div class="ptxt">ブッ!?</div><div class="boo">くっさ!!</div></div>
+  <div id="kussa"></div>
   <div id="confetti"></div>
   <div id="celeb"><div class="cbig"></div><div class="csub"></div><div class="cfaces say"></div></div>
   <div id="flash"></div>
@@ -937,7 +973,7 @@ function buildChar(idx){
 let savedChar=0;try{savedChar=parseInt(localStorage.getItem('hidamari-golf-char'),10)||0;}catch(e){}
 buildChar(clamp(savedChar,0,CHARS.length-1));
 function nextChar(i){
-  if(S.baika){toast(spDef().name+'のあいだは交代できません',1300);return;}
+  if(S.baika||S.goki){toast((S.goki?'ご機嫌伺い':spDef().name)+'のあいだは交代できません',1300);return;}
   buildChar(i==null?(S.charIdx+1)%CHARS.length:i);
   try{localStorage.setItem('hidamari-golf-char',String(S.charIdx));}catch(e){}
   if(S.state==='aim'){placeChar();calcGuide();}
@@ -1316,7 +1352,8 @@ function sfxStart(){ // 合成の準備(初回だけ:コンプレッサー・屋
   actx=actx||new (window.AudioContext||window.webkitAudioContext)();
   if(actx.state==='suspended'){try{const p=actx.resume();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
   if(!sfxBus){
-    const comp=actx.createDynamicsCompressor();comp.threshold.value=-12;comp.knee.value=6;comp.ratio.value=4;comp.attack.value=0.001;comp.release.value=0.12;const mg=actx.createGain();mg.gain.value=SFX_VOL;comp.connect(mg);mg.connect(actx.destination);
+    const comp=actx.createDynamicsCompressor();comp.threshold.value=-12;comp.knee.value=6;comp.ratio.value=4;comp.attack.value=0.001;comp.release.value=0.12;const mg=actx.createGain();mg.gain.value=SFX_VOL;comp.connect(mg);
+    const lim=actx.createDynamicsCompressor();lim.threshold.value=-3;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=0.001;lim.release.value=0.08;mg.connect(lim);lim.connect(actx.destination); // 音割れ防止(音が重なっても大きくなりすぎない)
     const dry=actx.createGain();dry.connect(comp);
     const rev=actx.createConvolver(),wet=actx.createGain();wet.gain.value=0.35;rev.buffer=sfxIR(1.1);rev.connect(wet);wet.connect(comp);
     const n=actx.sampleRate*2;noiseBuf=actx.createBuffer(1,n,actx.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
@@ -1344,50 +1381,43 @@ function tn(t,o){ // 音程のある音(金属の響き・低い「ドン」)
   s.connect(g);sfxOut(g,o.wet);s.start(t0);s.stop(t0+d+0.05);
 }
 function clubKind(c){return c.putt?'putter':c.id==='1W'?'driver':(c.wood||c.id==='4U')?'wood':c.wedge?'wedge':'iron';}
-function hitSnd(c,power,a,big){ // インパクトの音。a=芯からのずれ(0=芯) big=大ミス(3=シャンク)
+function hitSnd(c,power,a,big){ // インパクトの音(リアルさより「気持ちよさ・クセになる」をねらう)。a=芯からのずれ(0=芯) big=大ミス(3=シャンク)
+  // 重ねるもの:①パチッ(鋭い立ち上がり)②ドスッ(手ごたえの低音)③クラブの個性の音 ④音階にのった「ポン」(強いほど高い)⑤芯なら「キラッ」
   let k=clubKind(c);const sand=S.lie==='bunker'&&!c.putt;
   if(sand&&c.wedge)k='bunker';
-  const P=clamp(power,0,1),q=big?0.15:clamp(1-a*0.9,0.2,1),v=c.putt?0.25+0.75*P:0.55+0.45*P;
+  const P=clamp(power,0,1),q=big?0.15:clamp(1-a*0.9,0.2,1),v=c.putt?0.3+0.7*P:0.6+0.4*P,good=q>0.82&&!big;
   if(sfxFile(k,v*(0.6+0.4*q)))return;
   let t;try{t=sfxStart();}catch(e){return;}
-  const turf=S.lie!=='tee'&&S.lie!=='green'&&!c.putt; // 地面ごと打つ(芝をとる)
-  const dull=0.7+0.3*q; // 芯を外すと、こもった低い音になる
-  const ring=(ps,w)=>ps.forEach(p=>tn(t,{f:p[0]*(0.99+Math.random()*0.02),dur:p[1],vol:p[2]*v*q*q,wet:w}));
-  if(k==='driver'){ // 「スパーン!」:乾いた高い破裂音 + チタンの短い響き + 空気が抜ける音
-    nz(t,{type:'highpass',f:3500,dur:0.007,vol:1.0*v*q});
-    nz(t,{f:2300*dull,q:1.1,dur:0.055,vol:0.9*v,wet:0.5});
-    nz(t,{f:1100,q:0.7,dur:0.14,vol:0.28*v,wet:0.9,at:0.004});
-    ring([[3150,0.16,0.12],[4470,0.12,0.09],[5930,0.09,0.06],[7650,0.06,0.04]],0.4);
-    tn(t,{f:150,f2:55,dur:0.07,vol:0.55*v});
-  }else if(k==='wood'){ // FW・UT:ドライバーより少し低く、響きは短い
-    nz(t,{type:'highpass',f:3200,dur:0.006,vol:0.9*v*q});
-    nz(t,{f:2100*dull,q:1.2,dur:0.045,vol:0.85*v,wet:0.5});
-    ring([[2650,0.11,0.08],[3880,0.08,0.05],[5200,0.06,0.03]],0.4);
-    tn(t,{f:135,f2:55,dur:0.06,vol:0.5*v});
-  }else if(k==='iron'){ // 「バシッ」:短く締まった音(響きはほとんどない)
-    nz(t,{type:'highpass',f:2600,dur:0.0045,vol:0.9*v*q});
-    nz(t,{f:2900*dull,q:1.6,dur:0.03,vol:0.95*v,wet:0.35});
-    nz(t,{f:1150*dull,q:1.0,dur:0.045,vol:0.5*v});
-    tn(t,{f:2350,dur:0.045,vol:0.05*v*q});
-    tn(t,{f:115,f2:50,dur:0.05,vol:0.55*v});
-  }else if(k==='wedge'){ // 「カツッ」:高く硬い、ごく短い音
-    nz(t,{type:'highpass',f:3800,dur:0.003,vol:0.8*v*q});
-    nz(t,{f:3700*dull,q:2.4,dur:0.018,vol:0.85*v,wet:0.25});
-    nz(t,{f:1600*dull,q:1.4,dur:0.026,vol:0.35*v});
-    tn(t,{f:170,f2:85,dur:0.03,vol:0.3*v});
-  }else if(k==='bunker'){ // 「ザシュッ」:砂ごと打ち出す
-    nz(t,{f:1300,f2:700,q:0.6,dur:0.3,vol:0.7*v,wet:0.3});
-    nz(t,{type:'highpass',f:3500,dur:0.22,vol:0.28*v,at:0.01});
-    nz(t,{f:2600,q:1.5,dur:0.015,vol:0.25*v});
-    tn(t,{f:120,f2:60,dur:0.06,vol:0.35*v});
-  }else{ // パター「コッ」
-    tn(t,{f:1050,dur:0.04,vol:0.5*v});tn(t,{f:2380,dur:0.02,vol:0.14*v});
-    nz(t,{f:2600,q:3,dur:0.008,vol:0.45*v});
+  const K={ // kick=[はじめの高さ,おわりの高さ,長さ,大きさ] body=[中心の高さ,Q,長さ,大きさ] note=「ポン」の基準の高さ pl=「ポン」の長さ
+    driver:{kick:[170,42,0.16,0.95],body:[1900,0.9,0.07,0.75],note:784,pl:0.22},
+    wood:  {kick:[160,45,0.13,0.85],body:[2100,1.0,0.055,0.7],note:880,pl:0.19},
+    iron:  {kick:[140,52,0.09,0.8], body:[2800,1.5,0.035,0.75],note:1047,pl:0.15},
+    wedge: {kick:[190,90,0.05,0.7], body:[3900,2.4,0.02,0.9],note:1319,pl:0.1},
+    bunker:{kick:[120,50,0.1,0.55], body:[1300,0.6,0.25,0.6],note:659,pl:0.12},
+    putter:{kick:[0,0,0,0],         body:[2600,3,0.01,0.35],note:1047,pl:0.12}}[k];
+  // ① パチッ
+  nz(t,{type:'highpass',f:k==='putter'?3000:4500,dur:0.006,vol:(k==='putter'?0.35:0.8)*v*(0.4+0.6*q)});
+  // ② ドスッ:速く下がる低い音(体に響く手ごたえ)
+  if(K.kick[3])tn(t,{f:K.kick[0]*(0.85+0.15*q),f2:K.kick[1],dur:K.kick[2]*(0.7+0.3*P),vol:K.kick[3]*v*(0.55+0.45*q)});
+  // ③ クラブの個性
+  nz(t,{f:K.body[0]*(0.75+0.25*q),q:K.body[1],dur:K.body[2],vol:K.body[3]*v,wet:0.3});
+  if(k==='driver')nz(t,{type:'highpass',f:2500,f2:6000,dur:0.12,vol:0.25*v*q,at:0.01,wet:0.4}); // バシュッ
+  if(k==='bunker')nz(t,{type:'highpass',f:3000,dur:0.2,vol:0.25*v,at:0.01});                   // ザッ(砂)
+  // ④ 音階にのった「ポン」:パワーでドレミソラ(ペンタトニック)のどれかになる。芯を外すと半音下がって、くすんだ音
+  const SC=[0,2,4,7,9,12],semi=SC[Math.round(P*(SC.length-1))]-(good?0:q<0.5?2:1),nf=K.note*Math.pow(2,semi/12);
+  if(k==='putter'){ // パター:マリンバのような「ポコッ」
+    tn(t,{f:nf*0.5,dur:K.pl,vol:0.85*v});tn(t,{f:nf*2,dur:K.pl*0.4,vol:0.22*v});
+  }else{
+    tn(t,{type:'triangle',f:nf*1.02,f2:nf,dur:K.pl*(0.6+0.4*q),vol:0.28*v*q,att:0.002,wet:0.35});
+    tn(t,{f:nf*2,dur:K.pl*0.5,vol:0.08*v*q,wet:0.4});
   }
-  if(turf&&k!=='bunker')nz(t,{type:'lowpass',f:2200,f2:500,dur:k==='wedge'?0.1:0.14,vol:(k==='iron'?0.38:0.28)*v,at:0.006,wet:0.2}); // 芝をとる「ザッ」
-  if(sand&&k!=='bunker')nz(t,{f:1200,q:0.6,dur:0.18,vol:0.35*v,at:0.004}); // バンカーから長いクラブ:少し砂の音
-  if(big===3)[1850,2710,3960].forEach(f=>tn(t,{f:f,dur:0.25,vol:0.12*v,wet:0.5})); // シャンク:ネックに当たった「カン」
-  if(k==='driver'||k==='wood')nz(t,{type:'highpass',f:6000,dur:0.3+0.6*P,vol:0.05*P,at:0.03,att:0.05}); // 飛んでいくボールの「シュー」
+  // ⑤ 芯:キラッ(オクターブ上と5度上が、少しずれて光る)
+  if(good&&k!=='putter'){tn(t,{f:nf*3,dur:0.18,vol:0.06*v,at:0.03,wet:0.6});tn(t,{f:nf*4,dur:0.22,vol:0.05*v,at:0.06,wet:0.6});}
+  // そのほか
+  const turf=S.lie!=='tee'&&S.lie!=='green'&&!c.putt&&k!=='bunker';
+  if(turf)nz(t,{type:'lowpass',f:2000,f2:500,dur:0.1,vol:0.22*v,at:0.006,wet:0.2});      // 芝をとる「ザッ」(ひかえめ)
+  if(big===3)[1850,2710,3960].forEach(f=>tn(t,{f:f,dur:0.25,vol:0.12*v,wet:0.5}));     // シャンク「カン」
+  if(k==='driver'||k==='wood')nz(t,{type:'highpass',f:6000,dur:0.3+0.6*P,vol:0.05*P,at:0.03,att:0.05}); // 飛んでいく「シュー」
 }
 function swingSnd(c,power,tImp){ // 振りおろす「ビュッ」:インパクトに向けて大きく・高くなり、フォローで抜けていく
   if(c.putt)return;
@@ -1433,11 +1463,50 @@ function treeSnd(rock,leaf){ // 木の幹「コッ」/ 岩「カチッ」/ 葉�
   if(!rock)nz(t,{type:'highpass',f:3000,dur:leaf?0.25:0.3,vol:leaf?0.18:0.15,at:leaf?0:0.01});
 }
 
+// ---- ゲージの音 ----
+// たまる:針の位置で音の高さが上がる「ウィーン」+10%ごとの「チッ」/ 満タン「キュイン」
+// パワーを止める「カチッ・キーン」(強いほど高い) / インパクトを止める「カチッ」(芯に近いと「キラーン」)
+const GAUGE_HUM=0.022; // たまる音の大きさ(0で消える)
+let gHum=null;
+function gaugeHum(on){
+  if(!on){if(gHum){const h=gHum;gHum=null;try{const t=actx.currentTime;h.g.gain.cancelScheduledValues(t);h.g.gain.setTargetAtTime(0.0001,t,0.02);h.a.stop(t+0.15);h.b.stop(t+0.15);}catch(e){}}return;}
+  if(gHum||!GAUGE_HUM)return;let t;try{t=sfxStart();}catch(e){return;}
+  const a=actx.createOscillator(),b=actx.createOscillator(),f=actx.createBiquadFilter(),g=actx.createGain();
+  a.type='sawtooth';b.type='square';b.detune.value=7;f.type='lowpass';f.Q.value=4;f.frequency.value=700;a.frequency.value=b.frequency.value=150;
+  g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(GAUGE_HUM*0.6,t+0.05);
+  a.connect(f);b.connect(f);f.connect(g);sfxOut(g,0.08);a.start(t);b.start(t);gHum={a:a,b:b,f:f,g:g,tick:0};
+}
+function gaugeHumSet(pos,phase){ // 毎フレーム:針の位置(0〜100)を音に
+  if(!gHum)return;const t=actx.currentTime,p=clamp(pos,0,100)/100,imp=phase==='impact';
+  const fr=150*Math.pow(2,p*2.4);
+  gHum.a.frequency.setTargetAtTime(fr,t,0.015);gHum.b.frequency.setTargetAtTime(fr*1.005,t,0.015);
+  gHum.f.frequency.setTargetAtTime(600+p*3800,t,0.02);
+  gHum.g.gain.setTargetAtTime(GAUGE_HUM*(imp?0.45:0.55+0.45*p),t,0.03);
+  const k=Math.floor(pos/10);
+  if(!imp&&k!==gHum.tick&&pos>0&&pos<100){gHum.tick=k;tn(t,{type:'square',f:fr*2,dur:0.022,vol:0.035});nz(t,{type:'highpass',f:5000,dur:0.012,vol:0.045});}
+}
+function gaugeMaxSnd(){let t;try{t=sfxStart();}catch(e){return;} // 満タン「キュイン」
+  tn(t,{type:'triangle',f:1500,f2:2900,dur:0.13,vol:0.12,wet:0.3});tn(t,{f:2900,dur:0.25,vol:0.05,at:0.1,wet:0.4});
+}
+function gaugeStartSnd(){let t;try{t=sfxStart();}catch(e){return;} // 構えはじめ「スッ」
+  tn(t,{type:'triangle',f:320,f2:520,dur:0.08,vol:0.1});nz(t,{f:3000,q:1.5,dur:0.06,vol:0.06});
+}
+function gaugeSetSnd(pos){let t;try{t=sfxStart();}catch(e){return;} // パワーを止めた「カチッ・キーン」
+  const p=clamp(pos,0,100)/100,f=520*Math.pow(2,p*1.2); // 強いほど高い(520〜1190Hz)
+  nz(t,{type:'highpass',f:3500,dur:0.018,vol:0.26});tn(t,{type:'triangle',f:170,f2:90,dur:0.07,vol:0.16}); // カチッ(+手ごたえの「コッ」)
+  tn(t,{f:f,dur:0.45,vol:0.12,at:0.01,wet:0.4});tn(t,{f:f*1.5,dur:0.38,vol:0.07,at:0.04,wet:0.4});tn(t,{f:f*2,dur:0.3,vol:0.04,at:0.07,wet:0.5}); // キーン(ド・ソ・ド)
+}
+function gaugeImpSnd(err){let t;try{t=sfxStart();}catch(e){return;} // インパクトを止めた「カチッ」/ 芯なら「キラーン」
+  const a=Math.abs(err);
+  nz(t,{type:'highpass',f:4200,dur:0.015,vol:0.2});tn(t,{type:'triangle',f:200,f2:110,dur:0.05,vol:0.1});
+  if(a<0.25)[2093,2637,3136,4186].forEach((f,i)=>tn(t,{f:f,dur:0.32-i*0.04,vol:0.05*(1-a*2),at:0.02+i*0.035,wet:0.5}));
+}
 // ---- 画面の文字 ----
 // ---- 演出:お祝い・紙吹雪・フラッシュ・時間差 ----
 const LONG_PUTT=8;     // この距離(Y)以上のパットが入ったら「ロングパット」
 const SLOW_R=2.5,SLOW_K=0.3; // カップからこの距離(Y)まで来たら、スローモーション(SLOW_K=速さの倍率)
-const CINE_HOLD=0.55;  // ナイスショット:打ってからこの秒数はその場で見送り、そのあと横から追いかける
+const CINE_HOLD=0.55;  // ナイスショット:打ってからこの秒数はその場で見送り、そのあと真うしろから追いかける
+const CINE_BACK=20,CINE_UP=8,CINE_LOOK=0.35; // 追いかけるときの、ボールのうしろの距離(Y) / 高さ(Y) / 視線をボールに寄せる割合(0=狙った線だけ 1=ボールだけ)
 const HZ_FREEZE=0.35,SHAKE_A=0.6; // OB・池:画面を止める秒数 / 揺れの大きさ
 const FACE_ID={'なつき':'dorakon','なまた':'baika','せいた':'naisho','なるせ':'nasake'}; // 顔の絵があるキャラ
 function later(t,fn){(S.later=S.later||[]).push({t:t,fn:fn});} // ゲームの時間で t 秒後に fn
@@ -1468,6 +1537,72 @@ function celebrate(n){ // カップインのお祝い。もどり値=次に進�
   if(lvl===3)flash('white');
   if(lvl>=2)[523,659,784,1047,1319].forEach((f,i)=>beep(f,i===4?0.4:0.12,'triangle',0.12,0.8+i*0.1));
   return cd;
+}
+// ---- なまた「5番のご機嫌伺い」:2打目以降、フェアウェイから。GOKI_Pの確率で、どこからでもチップイン。外すと+GOKI_PEN打 ----
+const GOKI_P=0.5,GOKI_PEN=5,GOKI_CLUB=4; // 成功する確率 / 外したときの罰打 / 使うクラブ(4=5番アイアン)
+function gokiOk(){return CHARS[S.charIdx].name==='なまた'&&!S.mini&&!S.overlay&&S.state==='aim'&&S.strokes>=1&&S.lie==='fairway'&&!(S.gokiUsed|0)&&!S.goki&&!S.baika;}
+function aimCup(){const b=S.ball,c=S.hole.cup;S.aim=Math.atan2(c.x-b.x,-(c.z-b.z));}
+function useGoki(){
+  if(S.overlay)return;
+  if(S.goki&&S.state==='aim'){S.goki=false;S.gokiUsed=0;autoClub();autoAim();calcGuide();placeChar();hud();toast('ご機嫌伺いをやめた',1200);beep(300,0.12,'triangle',0.08);return;}
+  if(!gokiOk())return;
+  S.goki=true;S.gokiUsed=1;S.spinSel=0;S.ballPos=0;
+  S.clubIdx=GOKI_CLUB;S.club=CLUBS[GOKI_CLUB];styleClub();aimCup();calcNeed();calcGuide();placeChar();hud();
+  cutIn('gokigen','5番が機嫌よければチップイン(外すと+'+GOKI_PEN+'打)','namata_gokigen');
+  beep(392,0.1,'triangle',0.08,0.1);beep(330,0.1,'triangle',0.08,0.22);beep(523,0.25,'triangle',0.08,0.34);
+}
+function gokiLaunch(b){ // 打った瞬間:当たりはずれを決めて、カップに向けて飛ばす(風・曲がりなし)
+  const ok=Math.random()<GOKI_P,c=S.hole.cup;
+  let D=Math.hypot(c.x-b.x,c.z-b.z),ang=Math.atan2(c.x-b.x,-(c.z-b.z));
+  if(!ok){D*=Math.random()<0.5?0.55+Math.random()*0.25:1.15+Math.random()*0.25;ang+=(Math.random()<0.5?-1:1)*(0.06+Math.random()*0.1);}
+  const lo=(D<60?42:26)*RAD;let a=1,z=260;
+  for(let i=0;i<22;i++){const m=(a+z)/2;if(simCarry(m,lo,1)>D)z=m;else a=m;}
+  const v=(a+z)/2,dx=Math.sin(ang),dz=-Math.cos(ang);
+  b.vx=dx*v*Math.cos(lo);b.vy=v*Math.sin(lo);b.vz=dz*v*Math.cos(lo);b.dk=1;b.curve=0;b.spin=ok?0.2:1;b.mode='fly';
+  b.magic=true;b.gokiSnap=ok;b.hitPin=ok;b.v1back=false;S.fdx=dx;S.fdz=dz;S.cineD={x:dx,z:dz};
+  S.gokiMiss=!ok;S.goki=false;S.cine=true;
+}
+function gokiPenalty(){ // 外れ:止まったところで+5打、なまたが不機嫌に
+  if(!S.gokiMiss)return false;S.gokiMiss=false;
+  S.strokes+=GOKI_PEN;$('stroke').textContent=S.strokes;
+  const e=$('heshioru');e.classList.remove('show');void e.offsetWidth;e.classList.add('show');voice('namata_heshioru');
+  later(1.2,()=>toast('5番がご機嫌ななめ… +'+GOKI_PEN+'打',1800));
+  beep(150,0.3,'sawtooth',0.08,0.05);beep(110,0.45,'sawtooth',0.08,0.3);
+  return true;
+}
+// ---- おなら:なるせ・なまたは、ティーショットで FART_P の確率でおならが出る(+FART_PEN打・周りが「くっさ!!」) ----
+const FART_P=0.25,FART_PEN=2,FART_CHARS=['なるせ','なまた'],FART_LAG=0.25; // FART_LAG=打ってから「ブッ」までの秒数
+function fartCheck(){return S.lie==='tee'&&S.strokes===1&&!S.mini&&FART_CHARS.includes(CHARS[S.charIdx].name)&&Math.random()<FART_P;}
+function onara(){
+  S.strokes+=FART_PEN;$('stroke').textContent=S.strokes;
+  later(FART_LAG,()=>{const e=$('onara');e.classList.remove('show');void e.offsetWidth;e.classList.add('show');fartSnd();}); // 打球音の少しあとに「ブッ」
+  later(FART_LAG+0.5,kussa);
+  later(FART_LAG+0.9,()=>toast(CHARS[S.charIdx].name+'がおなら… +'+FART_PEN+'打',1900));
+}
+function fartSnd(){ // 「プッ」〜「ブリッ」:毎回すこしちがう
+  if(sfxFile('fart'))return;let t;try{t=sfxStart();}catch(e){return;}
+  const long=Math.random()<0.6,d=long?0.45+Math.random()*0.4:0.12+Math.random()*0.1,f0=long?85+Math.random()*30:130+Math.random()*40;
+  const o=actx.createOscillator(),lfo=actx.createOscillator(),lg=actx.createGain(),am=actx.createGain(),flt=actx.createBiquadFilter(),g=actx.createGain();
+  o.type='sawtooth';o.frequency.setValueAtTime(f0*1.15,t);o.frequency.exponentialRampToValueAtTime(f0*0.75,t+d);
+  lfo.type='square';lfo.frequency.setValueAtTime(18+Math.random()*10,t);lfo.frequency.linearRampToValueAtTime(30+Math.random()*15,t+d); // ブルブル震える
+  lg.gain.value=0.45;am.gain.value=0.55;lfo.connect(lg);lg.connect(am.gain);
+  flt.type='lowpass';flt.frequency.setValueAtTime(900,t);flt.frequency.exponentialRampToValueAtTime(380,t+d);flt.Q.value=1.2;
+  g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(0.15,t+0.015);g.gain.setValueAtTime(0.13,t+d*0.8);g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+  o.connect(am);am.connect(flt);flt.connect(g);sfxOut(g,0.15);o.start(t);lfo.start(t);o.stop(t+d+0.05);lfo.stop(t+d+0.05);
+  nz(t,{type:'lowpass',f:500,dur:d,vol:0.15,att:0.01}); // 空気がもれる音
+}
+function kussa(){ // 周りの「くっさ!!」:あちこちに吹き出し + ざわっ + 声
+  const box=$('kussa'),T=['くっさ!!','くさっ!!','うわ…くっさ','くっさぁ','におう…!'];let h='';
+  const pos=[[6,22],[70,18],[10,58],[66,60],[38,12]].sort(()=>Math.random()-0.5).slice(0,4);
+  const W=T.slice().sort(()=>Math.random()-0.5); // 同じ言葉が重ならないように
+  pos.forEach((p,i)=>{h+='<div class="kb" style="left:'+p[0]+'%;top:'+p[1]+'%;--r:'+((Math.random()-0.5)*16|0)+'deg;animation-delay:'+(i*0.18).toFixed(2)+'s">'+W[i]+'</div>';});
+  box.innerHTML=h;clearTimeout(box._t);box._t=setTimeout(()=>{box.innerHTML='';},2800);
+  zawaSnd();voice('gallery_kussa');
+}
+function zawaSnd(){ // 周りが「ざわっ」とする音
+  if(sfxFile('zawa'))return;let t;try{t=sfxStart();}catch(e){return;}
+  nz(t,{f:700,q:0.8,dur:0.9,vol:0.22,att:0.12,wet:0.5});
+  nz(t,{type:'highpass',f:2500,dur:0.6,vol:0.06,att:0.08,at:0.05,wet:0.5});
 }
 function nasake(){ // 大ミスのとき:なるせの「なっさけない」をデカく出す(アニメを頭からやり直す)
   const e=$('nasake');e.classList.remove('show');void e.offsetWidth;e.classList.add('show');
@@ -1504,6 +1639,9 @@ const VOICES={
   naruse_nasake:  {f:'naruse_nasake.m4a',  say:null},                     // 大ミス「なっさけない」(録音したときだけ鳴る)
   // なまた
   namata_baika:   {f:'namata_baika.m4a',   say:'倍化の術',p:0.85,r:1.05},     // 必殺技「倍化の術」
+  namata_gokigen: {f:'namata_gokigen.m4a', say:null},                       // 「5番のご機嫌伺い」を使ったとき(録音したときだけ鳴る)
+  namata_heshioru:{f:'namata_heshioru.m4a',say:'こいつへし折るわ',p:0.75,r:1.0}, // ご機嫌伺いを外したとき(不機嫌に)
+  gallery_kussa:  {f:'gallery_kussa.m4a',  say:'くっさ',p:0.9,r:1.1},       // おならのあと、周りの人(何人かで「くっさ!」と録ると楽しい)
   namata_joyful:  {f:'namata_joyful.m4a',  say:'ジョイフル いこや',p:0.85,r:1.0} // ラウンド終了
 };
 function speak(text,pitch,rate){ // 録音が無いときの代わり(ブラウザの読み上げ)
@@ -1619,6 +1757,7 @@ function autoClub(){
 function setClub(i,noGuide){
   if(i===0&&firstClub()===1&&!noGuide)toast('ドライバーはティーショット専用',1200);
   if(S.baika&&!spDef().kind&&i!==0){if(!noGuide)toast(spDef().name+'はドライバー専用',1200);return;}
+  if(S.goki&&i!==GOKI_CLUB){if(!noGuide)toast('ご機嫌伺いは5番アイアンだけ',1200);return;}
   S.clubIdx=clamp(i,firstClub(),CLUBS.length-1);S.club=CLUBS[S.clubIdx];styleClub();
   calcNeed();if(!noGuide){calcGuide();hud();}
 }
@@ -1778,7 +1917,7 @@ function calcGuide(){ // フルパワーで打ったときの予想ライン(風
 }
 function setupShot(){
   
-  const b=S.ball,h=S.hole;S.baika=false;S.undoOk=false;S.lineOn=false;
+  const b=S.ball,h=S.hole;S.baika=false;S.goki=false;S.gokiMiss=false;S.undoOk=false;S.lineOn=false;
   if(S.strokes>=h.par+6){finishHole(h.par+6,true);return;}
   b.vx=b.vy=b.vz=0;b.mode='rest';b.y=S.H(b.x,b.z);
   S.lie=surf(b.x,b.z);
@@ -1796,7 +1935,7 @@ function setupShot(){
   hud();hudGauge();
 }
 function loadHole(i){
-  if(!S.scores||!S.scores.length){S.baikaUsed=false;S.lineUsed=0;applyWx(S.mini&&S.mini.wx||pickWx());} // 必殺技・ライン読みの回数は、ラウンドのはじめに元にもどす
+  if(!S.scores||!S.scores.length){S.baikaUsed=false;S.gokiUsed=0;S.lineUsed=0;applyWx(S.mini&&S.mini.wx||pickWx());} // 必殺技・ライン読みの回数は、ラウンドのはじめに元にもどす
   S.holeIdx=i;S.hole=HOLES[i];pickPin(S.hole);S.H=makeHeight(S.hole);
   const wr=S.hole.wind||(i===0?[0,3]:[1,6]);
   const sp=Math.round((wr[0]+Math.random()*(wr[1]-wr[0]))*WX[S.wx||'sunny'].wind*10)/10;
@@ -1824,6 +1963,8 @@ function spBtn(){ // 必殺技ボタンの出し入れと文字
   bb.style.display=show?'block':'none';
   if(d&&show){const t=on?d.name+'をやめる':d.name+(d.uses>1?' (あと'+(d.uses-(S.baikaUsed|0))+'回)':'');if(bb.textContent!==t)bb.textContent=t;}
   pline.visible=S.state==='aim'&&!!S.club.putt&&!!S.pOk&&!S.overlay; // パットの正解ラインは、構えている間だけ見せる
+  const gb=$('gokiBtn'),gon=S.goki&&S.state==='aim',gs=gokiOk()||gon;gb.style.display=gs?'block':'none';
+  if(gs){const t=gon?'ご機嫌伺いをやめる':'5番のご機嫌伺い';if(gb.textContent!==t)gb.textContent=t;}
   const lb=$('lineBtn'),ls=lineOk();lb.style.display=ls?'block':'none';
   if(ls){const t='ライン読み (あと'+(LINE_USES-(S.lineUsed|0))+'回)';if(lb.textContent!==t)lb.textContent=t;}
 }
@@ -1888,26 +2029,27 @@ function impSpeedK(){return S.club.putt?1:1+0.25*(1-S.clubIdx/(NP-1));}
 function press(){
   if(S.overlay)return;
   const g=S.gauge;
-  if(S.state==='aim'){setView(0);S.state='swing';g.phase='power';g.pos=0;g.dir=1;beep(440,0.06,'square',0.05);}
+  if(S.state==='aim'){setView(0);S.state='swing';g.phase='power';g.pos=0;g.dir=1;gaugeStartSnd();gaugeHum(true);}
   else if(S.state==='swing'){
-    if(g.phase==='power'){if(g.pos<4)return;g.set=g.pos;g.phase='impact';g.speed=S.pScale<1?GAUGE_V*apprK():clamp(g.set*S.pScale/0.95,26,60)*impSpeedK();beep(660,0.06,'square',0.05);}
-    else if(g.phase==='impact')fire(g.set*S.pScale/100,clamp(g.pos/impW(),-1,1));
+    if(g.phase==='power'){if(g.pos<4)return;g.set=g.pos;g.phase='impact';g.speed=S.pScale<1?GAUGE_V*apprK():clamp(g.set*S.pScale/0.95,26,60)*impSpeedK();gaugeSetSnd(g.set);}
+    else if(g.phase==='impact'){const e=clamp(g.pos/impW(),-1,1);gaugeImpSnd(e);fire(g.set*S.pScale/100,e);}
   }
 }
 function updateGauge(dt){
   const g=S.gauge;
   if(g.phase==='power'){
     g.pos+=g.dir*GAUGE_V*apprK()*dt;
-    if(g.pos>=100){g.pos=100;g.dir=-1;}
-    if(g.dir<0&&g.pos<=0){g.pos=0;g.phase='idle';S.state='aim';}
+    if(g.pos>=100){g.pos=100;g.dir=-1;gaugeMaxSnd();}
+    if(g.dir<0&&g.pos<=0){g.pos=0;g.phase='idle';S.state='aim';gaugeHum(false);}
   }else if(g.phase==='impact'){
     g.pos-=g.speed*dt*(Math.abs(g.pos)<9&&S.pScale>=1?0.7:1); // 赤い線の近くでは少しゆっくりになり、止めやすい
     if(g.pos<=-12){g.pos=-12;fire(g.set*S.pScale/100,-1);}
   }
+  if(g.phase==='power'||g.phase==='impact')gaugeHumSet(g.pos,g.phase);
   hudGauge();
 }
 function fire(power,err){ // まず振りおろす動きを見せて、クラブがボールに届いた瞬間に launch() で飛ばす
-  S.gauge.phase='done';hudGauge();
+  S.gauge.phase='done';hudGauge();gaugeHum(false);
   S.pending={power:power,err:err};S.state='downswing';swingSnd(S.club,power,S.club.putt?0.2:0.15);S.animT=0;S.swingFrom=rig.s;
   guide.visible=false;ring.visible=false;
 }
@@ -1925,7 +2067,7 @@ function launch(){
   if(!c.putt&&S.lie==='bunker'&&S.bk&&S.bk.lip&&c.loft<LIP_LOFT)toast('あごに当たった! ウェッジ(AW・SW・LW)で出そう',1900);
   // 欲ばってフルパワー(95%以上)で振ると、30%の確率で持ち球が暴れる(ドロー→チーピン / フェード→特大スライス)
   let big=0;const chm=CHARS[S.charIdx];
-  if(!c.putt){
+  if(!c.putt&&!S.goki){
     if(chm.miss==='shank'){if(precise)S.shankPlan=false;else if(S.shankPlan){big=3;S.shankPlan=false;}} // せいた:大ミスはPar3だけ。66%のホールで、最初のショットが1回だけシャンクする
     else if(power>=0.95&&Math.random()<(chm.missP||0.3)&&!(S.baika&&spDef()&&spDef().safe))big=chm.miss==='tempura'?2:chm.curve<0?-1:1;
   }
@@ -1948,13 +2090,16 @@ function launch(){
     b.vx=dx*v*Math.cos(lo);b.vy=v*Math.sin(lo);b.vz=dz*v*Math.cos(lo);
     b.y+=0.02;b.mode='fly';b.curve=big===3?0:big===2?sp.curve*Math.sqrt(power):big?big*5.2*Math.sqrt(power):(err*2.0+sp.curve)*Math.sqrt(power);b.spin=sp.spin;
   }
-  b.bounces=0;b.hitTree=null;b.hitPin=false;b.cartHit=false;b.v1back=!c.putt&&(S.spinSel||0)<0&&CHARS[S.charIdx].name==='なつき'&&Math.random()<V1_BACK_P;S.fdx=dx;S.fdz=dz;S.moveT=0;S.acc=0;
+  b.bounces=0;b.hitTree=null;b.hitPin=false;b.cartHit=false;b.v1back=!c.putt&&(S.spinSel||0)<0&&CHARS[S.charIdx].name==='なつき'&&Math.random()<V1_BACK_P;S.fdx=dx;S.fdz=dz;S.cineD={x:dx,z:dz};S.moveT=0;S.acc=0;b.magic=false;b.gokiSnap=false;
+  const goki=S.goki&&!c.putt;if(goki)gokiLaunch(b);
   S.state='moving';guide.visible=false;ring.visible=false;
   const a=Math.abs(err);
-  if(big){toast(big<0?'チーピン!!':big===2?'テンプラ!!':big===3?'シャンク!!':'特大スライス!!',1900);beep(140,0.25,'sawtooth',0.1);nasake();}
+  if(goki){toast('5番、ご機嫌いかが…?',1500);}
+  else if(big){toast(big<0?'チーピン!!':big===2?'テンプラ!!':big===3?'シャンク!!':'特大スライス!!',1900);beep(140,0.25,'sawtooth',0.1);nasake();}
   else if(a<(CHARS[S.charIdx].nice||0.2)){toast('ナイスショット!',1100);if(!c.putt){naisho();S.cine=power>=0.6;}}else if(a>0.85)toast('ミスショット…',1100);
-  hitSnd(c,power,a,big);
+  hitSnd(c,goki?Math.max(power,0.8):power,goki?0:a,big);
   $('stroke').textContent=S.strokes;
+  if(fartCheck())onara();
 }
 
 // ---- ボールの動き ----
@@ -1966,6 +2111,7 @@ function hazard(s){
   later(HZ_FREEZE,()=>{S.shakeT=0.5;flash('dim');toast(s==='water'?'池ポチャ! +1打':'OB! +1打',1700);
     if(s!=='water')beep(160,0.3,'sawtooth',0.08);if(!S.lastBig)nasake();});
   S.state='wait';S.waitT=HZ_FREEZE+1.9;
+  if(S.gokiMiss)later(HZ_FREEZE+1.0,()=>{if(gokiPenalty())S.waitT=Math.max(S.waitT,2.6);});
   S.afterWait=()=>{if(S.mini){miniDone(null,'記録なし');return;}b.x=S.lastPos.x;b.z=S.lastPos.z;setupShot();};
 }
 function holed(){
@@ -1978,6 +2124,7 @@ function holed(){
 }
 function land(b,gh){
   const H=S.H,e=0.4,s=surf(b.x,b.z);
+  if(b.gokiSnap){b.gokiSnap=false;b.x=S.hole.cup.x;b.z=S.hole.cup.z;holed();return;} // ご機嫌伺い成功:カップにすいこまれる
   if(s==='water'||s==='ob'){hazard(s);return;}
   let nx=-(H(b.x+e,b.z)-H(b.x-e,b.z))/(2*e),nz=-(H(b.x,b.z+e)-H(b.x,b.z-e))/(2*e),ny=1;
   const nl=Math.hypot(nx,ny,nz);nx/=nl;ny/=nl;nz/=nl;
@@ -2002,7 +2149,7 @@ function stepBall(dt){
   const b=S.ball,H=S.H;
   if(b.mode==='fly'){
     const px=b.x,pz=b.z;
-    flightStep(b,dt,S.wind.x,S.wind.z);
+    flightStep(b,dt,b.magic?0:S.wind.x,b.magic?0:S.wind.z);
     if(!b.hitPin){ // ピンに当たる:弱ければ真下に落ち(カップイン)、強ければはね返る
       const c=S.hole.cup,cy=H(c.x,c.z);
       if(b.y<cy+5&&b.y>cy-0.3&&distSeg(c.x,c.z,px,pz,b.x,b.z)<0.07+BALL_R){
@@ -2013,7 +2160,7 @@ function stepBall(dt){
         b.curve=0;toast('ピンに当たった!',1300);pinSnd();
       }
     }
-    for(const t of S.trees){
+    for(const t of (b.gokiSnap?[]:S.trees)){
       if(b.y<t.top&&t!==b.hitTree){
         const dx=b.x-t.x,dz=b.z-t.z,R=t.rock?t.r:t.r*TREE_HIT; // 木の当たり判定は見た目より少し小さめ
         if(dx*dx+dz*dz<R*R&&b.y>H(t.x,t.z)+0.3){
@@ -2050,7 +2197,7 @@ function stopped(){
   if(s==='green'&&S.shotFrom!=='green')toast('ナイスオン!',1300);
   else if(s==='bunker')toast('バンカー…',1300);
   else if(inValley(S.hole,S.ball.x,S.ball.z))toast('谷に落ちた…',1300);
-  S.state='wait';S.waitT=0.9;S.afterWait=afterStop;
+  S.state='wait';S.waitT=gokiPenalty()?3.0:0.9;S.afterWait=afterStop;
 }
 
 const TREE_HIT=0.9; // 木の当たり判定の大きさ(見た目の何倍か)
@@ -2105,7 +2252,7 @@ function showPanel(html,onOk){
 }
 function joyful(){ // 9ホール終わりの結果画面のうしろで、なまたが「ジョイフルいこや」
   const e=$('joyful');e.classList.remove('on');void e.offsetWidth;e.classList.add('on');
-  setTimeout(()=>{if(e.classList.contains('on'))voice('namata_joyful');},500);
+  setTimeout(()=>{if(e.classList.contains('on'))voice('namata_joyful');},1200); // 画面のまん中あたりに来たころに言う
 }
 function hidePanel(){$('joyful').classList.remove('on');$('overlay').style.display='none';S.overlay=false;S.keys={};}
 // ---- みんなで対戦:1台を順番に使う。同じホール(同じピン・同じ風)を1人ずつホールアウトまで打って交代 ----
@@ -2136,7 +2283,7 @@ function endVs(){ // ひとりプレーにもどる
   S.scores=[];S.afterWait=null;loadHole(0);introToast();
 }
 function beginTurn(i){
-  const p=S.players[i],h=S.hole;S.pi=i;S.scores=p.scores;S.baikaUsed=p.spUsed;S.lineUsed=p.lnUsed|0;S.baika=false;
+  const p=S.players[i],h=S.hole;S.pi=i;S.scores=p.scores;S.baikaUsed=p.spUsed;S.gokiUsed=p.gkUsed|0;S.lineUsed=p.lnUsed|0;S.baika=false;
   buildChar(p.charIdx);
   S.shankPlan=h.par===3&&Math.random()<0.66;
   S.strokes=0;S.ball.x=h.tee.x;S.ball.z=h.tee.z;
@@ -2147,7 +2294,7 @@ function beginTurn(i){
 }
 function finishVs(n,gaveUp){
   const h=S.hole,PL=S.players,p=PL[S.pi],lastP=S.pi===PL.length-1,lastH=S.holeIdx===HOLES.length-1;
-  p.scores[S.holeIdx]=n;p.spUsed=S.baikaUsed;p.lnUsed=S.lineUsed|0;S.state='result';guide.visible=false;ring.visible=false;
+  p.scores[S.holeIdx]=n;p.spUsed=S.baikaUsed;p.gkUsed=S.gokiUsed|0;p.lnUsed=S.lineUsed|0;S.state='result';guide.visible=false;ring.visible=false;
   const head='<h2>'+(gaveUp?'ギブアップ':resultName(n,h.par))+'</h2><div class="sub">'+p.name+' ・ HOLE '+(S.holeIdx+1)+' '+h.name+' ・ PAR '+h.par+'</div><div class="big">'+n+' 打</div>';
   if(!lastP){showPanel(head+cardHTML()+'<button id="okBtn">次は '+PL[S.pi+1].name+' の番</button>',()=>beginTurn(S.pi+1));return;}
   const st=vsRank().map(o=>o.rank+'位 '+o.p.name+' '+o.t+'打').join(' / ');
@@ -2187,7 +2334,9 @@ function showFinal(){
 function introToast(){const h=S.hole;toast((h.hard?'★激ムズ★ ':'')+'HOLE '+(S.holeIdx+1)+' PAR '+h.par+' '+h.yards+'Y'+(S.wx&&S.wx!=='sunny'?' ・ '+WX[S.wx].nm:''),2400);dorakon();}
 const HELP='<ul><li><kbd>←→</kbd>/ドラッグで向き、<kbd>↑↓</kbd>でクラブ</li>'+
   '<li><kbd>スペース</kbd>/「ショット」を3回:振る → パワー → 赤い線でインパクト</li>'+
-  '<li>必殺技はキャラごとに。池・OBは1打罰。<kbd>Tab</kbd>でスコア</li></ul>';
+  '<li>必殺技はキャラごとに。池・OBは1打罰。<kbd>Tab</kbd>でスコア</li>'+
+  '<li>なまたは2打目以降のフェアウェイで「5番のご機嫌伺い」(50%でチップイン・外すと+5打)</li>'+
+  '<li>なるせ・なまたは、ティーショットでたまにおならが出る(+2打)</li></ul>';
 function recentHTML(){ // タイトルに出す直近の記録(9ホール通し)
   const r=loadStats().rounds,par=HOLES.reduce((a,h)=>a+h.par,0);
   if(!r.length)return'<div class="sub">まだ記録がありません</div>';
@@ -2344,7 +2493,7 @@ $('shotBtn').addEventListener('pointerdown',e=>{e.preventDefault();press();});
 tap('clubPrev',()=>{if(S.state==='aim')setClub(S.clubIdx-1);});
 tap('clubNext',()=>{if(S.state==='aim')setClub(S.clubIdx+1);});
 tap('vsTop',showVs);tap('viewBtn',cycleView);tap('teeL',()=>teeShift(-1));tap('teeR',()=>teeShift(1));tap('spinBtn',cycleSpin);
-tap('miniTop',showMini);tap('menuBtn',showMenu);tap('holeBtn',showHoles);tap('statBtn',showStats);tap('baikaBtn',useBaika);tap('lineBtn',useLine);tap('cardBtn',showCard);tap('helpBtn',showHelp);tap('charBtn',showChars);
+tap('miniTop',showMini);tap('menuBtn',showMenu);tap('holeBtn',showHoles);tap('statBtn',showStats);tap('baikaBtn',useBaika);tap('gokiBtn',useGoki);tap('lineBtn',useLine);tap('cardBtn',showCard);tap('helpBtn',showHelp);tap('charBtn',showChars);
 function hold(id,prop){
   const el=$(id);
   el.addEventListener('pointerdown',e=>{e.preventDefault();S[prop]=true;});
@@ -2390,10 +2539,13 @@ function updateCamera(dt,snap){
   }else{
     const hs=Math.hypot(b.vx,b.vz);
     if(hs>1.5){S.fdx=b.vx/hs;S.fdz=b.vz/hs;}
-    if(S.cine&&b.mode==='fly'&&S.state==='moving'){ // ナイスショット:はじめは見送り、そのあと横に並んで追いかける
+    if(S.cine&&b.mode==='fly'&&S.state==='moving'){ // ナイスショット:はじめは見送り、そのあと「打った向き」の真うしろから追いかける(ボールの向きに合わせて回らないので、曲がり=球筋が見える)
+      // カメラは「狙った線」の上にいて左右に動かない → ボールが左右に流れていくのが見える(テレビ中継の球筋)
+      const cx=S.cineD.x,cz=S.cineD.z,o=S.lastPos,al=(b.x-o.x)*cx+(b.z-o.z)*cz; // al=狙った線にそって、どこまで飛んだか
       if(S.moveT<CINE_HOLD)tp.set(S.cineP.x,S.cineP.y,S.cineP.z);
-      else tp.set(b.x-S.fdx*8-S.fdz*10,b.y+3,b.z-S.fdz*8+S.fdx*10);
-      tl.set(b.x+S.fdx*4,b.y,b.z+S.fdz*4);fast=true;
+      else tp.set(o.x+cx*(al-CINE_BACK),b.y+CINE_UP,o.z+cz*(al-CINE_BACK));
+      const lx=o.x+cx*(al+6),lz=o.z+cz*(al+6),w=CINE_LOOK; // 視線:狙った線の先と、ボールのあいだ(ボールが画面から出ないように)
+      tl.set(lx+(b.x-lx)*w,b.y,lz+(b.z-lz)*w);fast=true;
     }else{
       if(b.mode!=='fly')S.cine=false;
       const zk=S.state==='moving'?0.45+0.55*Math.min(1,Math.max(0,((S.slow||1)-SLOW_K)/(1-SLOW_K))):1; // スロー中は寄る
@@ -2411,6 +2563,7 @@ function updateCamera(dt,snap){
 
 // ---- 毎フレームの更新 ----
 function update(dt){
+  if(gHum&&S.state!=='swing')gaugeHum(false); // 打つ前にやめた・画面が切りかわった
   if(S.later&&S.later.length){for(const o of S.later)o.t-=dt;const due=S.later.filter(o=>o.t<=0);S.later=S.later.filter(o=>o.t>0);due.forEach(o=>o.fn());}
   if(!S.overlay){
     if(S.state==='aim'){
